@@ -1,0 +1,7 @@
+package com.unistage.entity;
+
+public enum StatutCandidature {
+    EN_ATTENTE,
+    ACCEPTEE,
+    REJETEE
+}
