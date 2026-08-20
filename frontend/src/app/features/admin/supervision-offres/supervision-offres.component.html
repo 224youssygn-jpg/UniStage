@@ -1,0 +1,78 @@
+<div class="container page-container">
+  <div class="page-header">
+    <h2>🛡️ Administration - Supervision des Offres de Stage ({{ filteredOffres.length }})</h2>
+    <p>Visualisez l'ensemble des offres publiées sur la plateforme et supprimez les contenus inappropriés</p>
+  </div>
+
+  <!-- Barre de recherche et filtre -->
+  <div class="filter-bar card">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="applyFilters()" 
+        class="form-control" 
+        placeholder="Rechercher par titre d'offre, entreprise ou description..." 
+      />
+    </div>
+
+    <div class="filter-box">
+      <select [(ngModel)]="selectedStatut" (change)="applyFilters()" class="form-control">
+        <option value="TOUS">Tous les statuts</option>
+        <option value="OUVERTE">Ouvertes</option>
+        <option value="FERMEE">Fermées</option>
+      </select>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement de toutes les offres...</p>
+    </div>
+  } @else {
+    <div class="offres-grid">
+      @for (offre of paginatedOffres; track offre.id) {
+        <div class="card offre-card">
+          <div class="card-header">
+            <div>
+              <span class="company-name">🏢 {{ offre.raisonSociale }}</span>
+              <h3 class="offer-title">{{ offre.titre }}</h3>
+            </div>
+            <span class="badge" [class.badge-open]="offre.statut === 'OUVERTE'" [class.badge-closed]="offre.statut === 'FERMEE'">
+              {{ offre.statut }}
+            </span>
+          </div>
+
+          <p class="offer-desc">{{ offre.description }}</p>
+
+          <div class="offer-meta">
+            <span>📍 {{ offre.lieu || 'Labé' }}</span>
+            @if (offre.dateDebut) {
+              <span>📅 Début : {{ offre.dateDebut | date:'dd/MM/yyyy' }}</span>
+            }
+          </div>
+
+          <div class="card-actions">
+            <span class="id-tag">ID Offre : #{{ offre.id }}</span>
+            <button (click)="supprimer(offre)" class="btn btn-sm btn-danger">
+              🗑️ Modérer / Supprimer
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card">
+          <p>📌 Aucune offre ne correspond à vos critères de recherche.</p>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    <app-pagination 
+      [currentPage]="currentPage" 
+      [totalItems]="filteredOffres.length" 
+      [pageSize]="pageSize" 
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  }
+</div>

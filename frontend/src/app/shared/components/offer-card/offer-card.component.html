@@ -1,0 +1,135 @@
+<div class="card offer-card">
+  <div class="offer-header">
+    <div>
+      <span class="company-name">🏢 {{ offre.raisonSociale || 'Entreprise' }}</span>
+      <h3 class="offer-title">{{ offre.titre }}</h3>
+    </div>
+
+    <div class="header-badges">
+      @if (authService.currentUser()?.role === 'ETUDIANT') {
+        <button 
+          (click)="toggleFavoriStatus()" 
+          class="favori-btn" 
+          [class.active]="isFavori" 
+          [title]="isFavori ? 'Retirer des favoris' : 'Ajouter aux favoris'">
+          @if (isFavori) { ❤️ } @else { 🤍 }
+        </button>
+      }
+
+      <span class="badge" [class.badge-open]="offre.statut === 'OUVERTE'" [class.badge-closed]="offre.statut === 'FERMEE'">
+        {{ offre.statut }}
+      </span>
+    </div>
+  </div>
+
+  @if (authService.currentUser()?.role === 'ETUDIANT' && matchScore > 0) {
+    <div class="match-badge">
+      🔥 <strong>{{ matchScore }}% Match</strong> avec votre profil
+    </div>
+  }
+
+  <p class="offer-description">{{ offre.description }}</p>
+
+  <div class="offer-details">
+    @if (offre.lieu) {
+      <span class="detail-item">📍 {{ offre.lieu }}</span>
+    }
+    @if (offre.dateDebut) {
+      <span class="detail-item">📅 Début : {{ offre.dateDebut | date:'dd/MM/yyyy' }}</span>
+    }
+    @if (offre.secteurActivite) {
+      <span class="detail-item">🏷️ {{ offre.secteurActivite }}</span>
+    }
+  </div>
+
+  @if (competencesList.length > 0) {
+    <div class="skills-container">
+      @for (skill of competencesList; track skill) {
+        <span class="skill-tag">{{ skill }}</span>
+      }
+    </div>
+  }
+
+  <div class="offer-footer">
+    <div class="footer-actions">
+      @if (authService.currentUser()?.role === 'ETUDIANT') {
+        <button (click)="openApplyModal()" class="btn btn-sm btn-primary">Postuler à cette offre</button>
+      } @else if (!authService.isLoggedIn()) {
+        <span class="login-prompt">Connectez-vous en tant qu'étudiant pour postuler</span>
+      }
+
+      @if (canManage()) {
+        <button (click)="onDelete()" class="btn btn-sm btn-outline btn-danger-text">Supprimer</button>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Candidature avec Téléversement de CV direct & Lettre de Motivation -->
+@if (showApplyModal) {
+  <div class="modal-backdrop" (click)="closeApplyModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Postuler : {{ offre.titre }}</h3>
+        <button (click)="closeApplyModal()" class="close-btn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-subtitle">Entreprise : <strong>{{ offre.raisonSociale }}</strong> ({{ offre.lieu || 'Labé' }})</p>
+
+        <!-- Section 1 : Téléversement / Validation du CV PDF -->
+        <div class="form-group cv-modal-group card">
+          <label class="cv-label">📄 Votre Curriculum Vitae (CV) * <span class="required-tag">(PDF max 5 Mo)</span></label>
+          
+          @if (studentCvUrl) {
+            <div class="cv-status-ok">
+              <span class="cv-ok-badge">✓ CV PDF enregistré et prêt</span>
+              @if (uploadedCvName) {
+                <span class="cv-filename">({{ uploadedCvName }})</span>
+              }
+              <div class="cv-change-box">
+                <label for="modalCvInput" class="btn btn-sm btn-outline cv-btn-replace">
+                  @if (uploadingCvModal) { Téléversement... } @else { 🔄 Remplacer ce CV PDF }
+                </label>
+              </div>
+            </div>
+          } @else {
+            <div class="cv-status-missing">
+              <p class="cv-missing-msg">⚠️ Vous n'avez pas encore téléversé de CV PDF sur votre profil.</p>
+              <label for="modalCvInput" class="btn btn-sm btn-primary cv-btn-upload">
+                @if (uploadingCvModal) { Téléversement en cours... } @else { 📤 Choisir et Téléverser mon CV (PDF) }
+              </label>
+            </div>
+          }
+          <input id="modalCvInput" type="file" accept="application/pdf" (change)="onModalCvSelected($event)" style="display: none;" />
+        </div>
+
+        <!-- Section 2 : Lettre de Motivation Obligatoire -->
+        <div class="form-group">
+          <label for="motivation">Lettre de motivation * <span class="required-tag">(Obligatoire)</span></label>
+          <textarea 
+            id="motivation" 
+            [(ngModel)]="lettreMotivation" 
+            rows="4" 
+            class="form-control" 
+            placeholder="Exprimez clairement vos motivations pour ce stage..."
+            required
+          ></textarea>
+          @if (!lettreMotivation.trim()) {
+            <span class="form-error-text">⚠️ Une lettre de motivation rédigée est obligatoire pour valider votre candidature.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button (click)="closeApplyModal()" class="btn btn-outline">Annuler</button>
+        <button 
+          (click)="submitCandidature()" 
+          class="btn btn-primary" 
+          [disabled]="submitting || !studentCvUrl || !lettreMotivation.trim()">
+          @if (submitting) { Envoi en cours... } @else { Confirmer ma candidature }
+        </button>
+      </div>
+    </div>
+  </div>
+}

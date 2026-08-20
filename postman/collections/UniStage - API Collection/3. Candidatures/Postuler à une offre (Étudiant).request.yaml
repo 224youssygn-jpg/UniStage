@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/candidatures"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "offreStageId": 1,
+      "lettreMotivation": "Madame, Monsieur, passionné par le développement web, je souhaite vivement rejoindre votre équipe."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 1000

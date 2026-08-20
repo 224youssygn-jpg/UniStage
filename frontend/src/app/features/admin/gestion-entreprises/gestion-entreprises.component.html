@@ -1,0 +1,105 @@
+<div class="container page-container">
+  <div class="page-header">
+    <h2>⚙️ Administration - Validation des Entreprises ({{ filteredEntreprises.length }})</h2>
+    <p>Examinez et validez les comptes d'entreprises souhaitant publier des offres de stage</p>
+  </div>
+
+  <!-- Barre de recherche et filtre -->
+  <div class="filter-bar card">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="applyFilters()" 
+        class="form-control" 
+        placeholder="Rechercher par nom d'entreprise, contact, email ou localisation..." 
+      />
+    </div>
+
+    <div class="filter-box">
+      <select [(ngModel)]="selectedStatut" (change)="applyFilters()" class="form-control">
+        <option value="TOUS">Tous les statuts</option>
+        <option value="EN_ATTENTE">En attente de validation</option>
+        <option value="VALIDE">Validées</option>
+        <option value="REJETE">Rejetées</option>
+      </select>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement des entreprises...</p>
+    </div>
+  } @else {
+    <div class="entreprises-list">
+      @for (entreprise of paginatedEntreprises; track entreprise.id) {
+        <div class="card entreprise-card">
+          <div class="entreprise-header">
+            <div>
+              <h3 class="company-title">🏢 {{ entreprise.raisonSociale }}</h3>
+              <p class="contact-info">
+                Contact : <strong>{{ entreprise.prenomContact }} {{ entreprise.nomContact }}</strong> 
+                (✉️ {{ entreprise.emailContact }})
+              </p>
+              <div class="meta-tags">
+                @if (entreprise.secteurActivite) {
+                  <span class="meta-tag">🏷️ Secteur : {{ entreprise.secteurActivite }}</span>
+                }
+                <span class="meta-tag location-tag">📍 Localisation : {{ entreprise.adresse || 'Labé, Guinée' }}</span>
+                @if (entreprise.siteWeb) {
+                  <span class="meta-tag">🌐 {{ entreprise.siteWeb }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="status-badge">
+              @switch (entreprise.statutValidation) {
+                @case ('EN_ATTENTE') {
+                  <span class="badge badge-warning">⏳ En attente de validation</span>
+                }
+                @case ('VALIDE') {
+                  <span class="badge badge-success">✓ Compte Validé</span>
+                }
+                @case ('REJETE') {
+                  <span class="badge badge-danger">❌ Compte Rejeté</span>
+                }
+              }
+            </div>
+          </div>
+
+          <div class="entreprise-actions">
+            <span class="id-tag">ID Entreprise : #{{ entreprise.id }}</span>
+
+            <div class="action-buttons">
+              <button 
+                (click)="valider(entreprise, 'VALIDE')" 
+                class="btn btn-sm btn-success" 
+                [disabled]="entreprise.statutValidation === 'VALIDE'">
+                ✓ Valider l'entreprise
+              </button>
+              <button 
+                (click)="valider(entreprise, 'REJETE')" 
+                class="btn btn-sm btn-danger" 
+                [disabled]="entreprise.statutValidation === 'REJETE'">
+                ✗ Rejeter
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card">
+          <p>📌 Aucune entreprise ne correspond à votre recherche.</p>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    <app-pagination 
+      [currentPage]="currentPage" 
+      [totalItems]="filteredEntreprises.length" 
+      [pageSize]="pageSize" 
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  }
+</div>

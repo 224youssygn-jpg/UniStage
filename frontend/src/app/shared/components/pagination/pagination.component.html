@@ -1,0 +1,28 @@
+@if (totalPages > 1) {
+  <div class="pagination-container">
+    <button 
+      (click)="selectPage(currentPage - 1)" 
+      class="pagination-btn" 
+      [disabled]="currentPage === 1">
+      ‹ Précédent
+    </button>
+
+    <div class="page-numbers">
+      @for (page of pages; track page) {
+        <button 
+          (click)="selectPage(page)" 
+          class="page-number-btn" 
+          [class.active]="page === currentPage">
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <button 
+      (click)="selectPage(currentPage + 1)" 
+      class="pagination-btn" 
+      [disabled]="currentPage === totalPages">
+      Suivant ›
+    </button>
+  </div>
+}

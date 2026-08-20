@@ -1,0 +1,175 @@
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <h2>Créer un compte UniStage</h2>
+      <p>Choisissez votre profil pour continuer</p>
+    </div>
+
+    <div class="tabs">
+      <button 
+        type="button" 
+        class="tab-btn" 
+        [class.active]="activeTab === 'ETUDIANT'" 
+        (click)="switchTab('ETUDIANT')">
+        🎓 Étudiant
+      </button>
+      <button 
+        type="button" 
+        class="tab-btn" 
+        [class.active]="activeTab === 'ENTREPRISE'" 
+        (click)="switchTab('ENTREPRISE')">
+        🏢 Entreprise
+      </button>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+
+    @if (successMessage) {
+      <div class="alert alert-success">{{ successMessage }}</div>
+    }
+
+    <!-- Formulaire Inscription Étudiant -->
+    @if (activeTab === 'ETUDIANT') {
+      <form [formGroup]="etudiantForm" (ngSubmit)="onSubmitEtudiant()">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input id="nom" type="text" formControlName="nom" class="form-control" placeholder="Diallo" />
+            @if (etudiantForm.get('nom')?.touched && etudiantForm.get('nom')?.invalid) {
+              <span class="form-error">Nom requis.</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input id="prenom" type="text" formControlName="prenom" class="form-control" placeholder="Mamadou" />
+            @if (etudiantForm.get('prenom')?.touched && etudiantForm.get('prenom')?.invalid) {
+              <span class="form-error">Prénom requis.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresse Email *</label>
+          <input id="email" type="email" formControlName="email" class="form-control" placeholder="etudiant@ugl.edu.gn" />
+          @if (etudiantForm.get('email')?.touched && etudiantForm.get('email')?.invalid) {
+            <span class="form-error">Email valide requis.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="motDePasse">Mot de Passe *</label>
+          <input id="motDePasse" type="password" formControlName="motDePasse" class="form-control" placeholder="••••••••" />
+          @if (etudiantForm.get('motDePasse')?.touched && etudiantForm.get('motDePasse')?.invalid) {
+            <span class="form-error">Au moins 6 caractères.</span>
+          }
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="matricule">Matricule Étudiant *</label>
+            <input id="matricule" type="text" formControlName="matricule" class="form-control" placeholder="151019453329" />
+            @if (etudiantForm.get('matricule')?.touched && etudiantForm.get('matricule')?.invalid) {
+              <span class="form-error">Matricule requis.</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="ine">Identifiant National Étudiant (INE)</label>
+            <input id="ine" type="text" formControlName="ine" class="form-control" placeholder="SYYO1203568726" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="filiere">Filière</label>
+            <input id="filiere" type="text" formControlName="filiere" class="form-control" placeholder="Informatique" />
+          </div>
+
+          <div class="form-group">
+            <label for="niveau">Niveau d'études</label>
+            <input id="niveau" type="text" formControlName="niveau" class="form-control" placeholder="Licence 3" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="telephone">Téléphone</label>
+          <input id="telephone" type="tel" formControlName="telephone" class="form-control" placeholder="+224 620 00 00 00" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          @if (loading) { Création... } @else { S'inscrire comme Étudiant }
+        </button>
+      </form>
+    }
+
+    <!-- Formulaire Inscription Entreprise -->
+    @if (activeTab === 'ENTREPRISE') {
+      <form [formGroup]="entrepriseForm" (ngSubmit)="onSubmitEntreprise()">
+        <div class="form-group">
+          <label for="raisonSociale">Raison Sociale (Nom de l'entreprise) *</label>
+          <input id="raisonSociale" type="text" formControlName="raisonSociale" class="form-control" placeholder="Guinée Telecom SA" />
+          @if (entrepriseForm.get('raisonSociale')?.touched && entrepriseForm.get('raisonSociale')?.invalid) {
+            <span class="form-error">Raison sociale requise.</span>
+          }
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="nomContact">Nom du contact *</label>
+            <input id="nomContact" type="text" formControlName="nom" class="form-control" placeholder="Camara" />
+            @if (entrepriseForm.get('nom')?.touched && entrepriseForm.get('nom')?.invalid) {
+              <span class="form-error">Nom requis.</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="prenomContact">Prénom du contact *</label>
+            <input id="prenomContact" type="text" formControlName="prenom" class="form-control" placeholder="Aissatou" />
+            @if (entrepriseForm.get('prenom')?.touched && entrepriseForm.get('prenom')?.invalid) {
+              <span class="form-error">Prénom requis.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="emailEntreprise">Email Professionnel *</label>
+          <input id="emailEntreprise" type="email" formControlName="email" class="form-control" placeholder="contact@entreprise.gn" />
+          @if (entrepriseForm.get('email')?.touched && entrepriseForm.get('email')?.invalid) {
+            <span class="form-error">Email valide requis.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="passEntreprise">Mot de Passe *</label>
+          <input id="passEntreprise" type="password" formControlName="motDePasse" class="form-control" placeholder="••••••••" />
+          @if (entrepriseForm.get('motDePasse')?.touched && entrepriseForm.get('motDePasse')?.invalid) {
+            <span class="form-error">Au moins 6 caractères.</span>
+          }
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="secteurActivite">Secteur d'activité</label>
+            <input id="secteurActivite" type="text" formControlName="secteurActivite" class="form-control" placeholder="Télécommunications & IT" />
+          </div>
+
+          <div class="form-group">
+            <label for="adresse">📍 Localisation / Adresse (Ville, Région)</label>
+            <input id="adresse" type="text" formControlName="adresse" class="form-control" placeholder="Labé / Conakry, Guinée" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          @if (loading) { Création... } @else { S'inscrire comme Entreprise }
+        </button>
+      </form>
+    }
+
+    <div class="auth-footer">
+      <p>Vous avez déjà un compte ? <a routerLink="/auth/login">Se connecter</a></p>
+    </div>
+  </div>
+</div>

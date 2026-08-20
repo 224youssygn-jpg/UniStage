@@ -1,0 +1,28 @@
+<div class="container page-container">
+  <div class="page-header">
+    <h2>❤️ Mes Offres en Favoris ({{ favoris.length }})</h2>
+    <p>Retrouvez et suivez facilement les offres de stage que vous avez sauvegardées</p>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement de vos favoris...</p>
+    </div>
+  } @else {
+    <div class="favoris-grid">
+      @for (offre of favoris; track offre.id) {
+        <app-offer-card 
+          [offre]="offre" 
+          [isFavori]="true" 
+          (favoriChanged)="onFavoriChanged($event)">
+        </app-offer-card>
+      } @empty {
+        <div class="empty-state card">
+          <p>📌 Vous n'avez aucune offre sauvegardée dans vos favoris pour le moment.</p>
+          <a routerLink="/" class="btn btn-primary" style="margin-top: 1rem;">Découvrir les offres disponibles</a>
+        </div>
+      }
+    </div>
+  }
+</div>

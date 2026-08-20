@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/candidatures/1/statut"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "statut": "ACCEPTEE"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 4000

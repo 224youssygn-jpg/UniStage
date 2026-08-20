@@ -1,0 +1,86 @@
+<div class="container page-container">
+  <div class="page-header">
+    <div>
+      <h2>📋 Suivi de mes Candidatures</h2>
+      <p>Consultez l'avancement de vos demandes de stage et gérez votre CV officiel</p>
+    </div>
+    <button (click)="downloadProfilPDF()" class="btn btn-outline">
+      👤 Exporter ma Fiche Profil PDF
+    </button>
+  </div>
+
+  <!-- Carte de Gestion de CV Étudiant -->
+  <div class="card cv-card">
+    <div class="cv-info">
+      <h3>📄 Mon CV Officiel pour les Candidatures</h3>
+      <p>Téléversez votre CV au format PDF (max 5 Mo). Il sera automatiquement joint à toutes vos candidatures.</p>
+      @if (selectedFileName) {
+        <span class="file-name-badge">✓ Fichier sélectionné : {{ selectedFileName }}</span>
+      }
+    </div>
+
+    <div class="cv-actions">
+      <label for="cvInput" class="btn btn-primary cv-upload-btn" [class.disabled]="uploadingCv">
+        @if (uploadingCv) { Envoi en cours... } @else { 📤 Transmettre / Remplacer mon CV PDF }
+      </label>
+      <input id="cvInput" type="file" accept="application/pdf" (change)="onCvSelected($event)" style="display: none;" />
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement de vos candidatures...</p>
+    </div>
+  } @else {
+    <div class="candidatures-list">
+      @for (candidature of candidatures; track candidature.id) {
+        <div class="card candidature-card">
+          <div class="candidature-header">
+            <div>
+              <span class="company-name">🏢 {{ candidature.raisonSocialeEntreprise }}</span>
+              <h3 class="offer-title">{{ candidature.titreOffre }}</h3>
+              <span class="location">📍 {{ candidature.lieuOffre || 'Labé' }}</span>
+            </div>
+
+            <div class="status-badge-container">
+              @switch (candidature.statut) {
+                @case ('EN_ATTENTE') {
+                  <span class="badge badge-warning">⏳ En attente</span>
+                }
+                @case ('ACCEPTEE') {
+                  <span class="badge badge-success">🎉 Candidature Acceptée</span>
+                }
+                @case ('REJETEE') {
+                  <span class="badge badge-danger">❌ Non retenue</span>
+                }
+              }
+            </div>
+          </div>
+
+          <!-- Timeline Visuelle d'avancement -->
+          <app-candidature-timeline [statut]="candidature.statut"></app-candidature-timeline>
+
+          @if (candidature.lettreMotivation) {
+            <div class="motivation-box">
+              <strong>Lettre de motivation transmise :</strong>
+              <p>{{ candidature.lettreMotivation }}</p>
+            </div>
+          }
+
+          <div class="candidature-footer">
+            <span class="date-info">📅 Soumise le : {{ candidature.dateSoumission | date:'dd/MM/yyyy à HH:mm' }}</span>
+            <button (click)="downloadCandidaturePDF(candidature)" class="btn btn-sm btn-primary pdf-btn">
+              📄 Télécharger le Récépissé PDF
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card">
+          <p>📌 Vous n'avez déposé aucune candidature pour le moment.</p>
+          <a routerLink="/" class="btn btn-primary" style="margin-top: 1rem;">Parcourir les offres disponibles</a>
+        </div>
+      }
+    </div>
+  }
+</div>

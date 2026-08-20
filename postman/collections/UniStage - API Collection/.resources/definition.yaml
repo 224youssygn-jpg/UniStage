@@ -1,0 +1,5 @@
+$kind: collection
+description: Collection complète des appels API REST pour la plateforme UniStage (Université de Labé)
+variables:
+  baseUrl: http://localhost:8081/api
+  token: ""

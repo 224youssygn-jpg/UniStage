@@ -1,0 +1,79 @@
+<div class="container page-container">
+  <div class="page-header">
+    <a routerLink="/entreprise/mes-offres" class="back-link">← Retour à mes offres</a>
+    <h2>👥 Candidatures reçues ({{ candidatures.length }})</h2>
+    <p>Examinez et traitez les candidatures déposées par les étudiants pour vos stages</p>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement des candidatures...</p>
+    </div>
+  } @else {
+    <div class="candidatures-list">
+      @for (candidature of candidatures; track candidature.id) {
+        <div class="card candidature-card">
+          <div class="candidature-header">
+            <div>
+              <h3 class="student-name">🎓 {{ candidature.prenomEtudiant }} {{ candidature.nomEtudiant }}</h3>
+              <p class="student-details">
+                ✉️ {{ candidature.emailEtudiant }} | 🎓 {{ candidature.filiereEtudiant || 'Informatique' }} ({{ candidature.niveauEtudiant || 'L3' }})
+              </p>
+              <p class="student-meta">
+                Matricule : <strong>{{ candidature.matriculeEtudiant || '151019453329' }}</strong> | INE : <strong>{{ candidature.ineEtudiant || 'SYYO1203568726' }}</strong>
+              </p>
+            </div>
+
+            <div class="status-badge">
+              @switch (candidature.statut) {
+                @case ('EN_ATTENTE') {
+                  <span class="badge badge-warning">⏳ En cours d'examen</span>
+                }
+                @case ('ACCEPTEE') {
+                  <span class="badge badge-success">🎉 Candidature Acceptée</span>
+                }
+                @case ('REJETEE') {
+                  <span class="badge badge-danger">❌ Candidature Rejetée</span>
+                }
+              }
+            </div>
+          </div>
+
+          @if (candidature.lettreMotivation) {
+            <div class="motivation-box">
+              <strong>Lettre de motivation transmise :</strong>
+              <p>{{ candidature.lettreMotivation }}</p>
+            </div>
+          }
+
+          <div class="candidature-footer">
+            <span class="date-info">Soumise le : {{ candidature.dateSoumission | date:'dd/MM/yyyy à HH:mm' }}</span>
+
+            <div class="action-buttons">
+              @if (candidature.cvEtudiant) {
+                <a [href]="candidature.cvEtudiant" target="_blank" class="btn btn-sm btn-outline">📄 Consulter le CV</a>
+              }
+              <button 
+                (click)="changerStatut(candidature, 'ACCEPTEE')" 
+                class="btn btn-sm btn-success" 
+                [disabled]="candidature.statut === 'ACCEPTEE'">
+                ✓ Accepter la candidature
+              </button>
+              <button 
+                (click)="changerStatut(candidature, 'REJETEE')" 
+                class="btn btn-sm btn-danger" 
+                [disabled]="candidature.statut === 'REJETEE'">
+                ✗ Rejeter
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card">
+          <p>📌 Aucune candidature reçue pour cette offre pour le moment.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

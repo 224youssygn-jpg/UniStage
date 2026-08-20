@@ -1,0 +1,111 @@
+<header class="navbar">
+  <div class="container navbar-container">
+    <a routerLink="/" (click)="closeMobileMenu()" class="navbar-brand">
+      <span class="brand-logo">🎓</span>
+      <div class="brand-text">
+        <span class="brand-title">UniStage</span>
+        <span class="brand-sub">Université de Labé</span>
+      </div>
+    </a>
+
+    <!-- Bouton Hamburger Mobile -->
+    <button (click)="toggleMobileMenu()" class="hamburger-btn" aria-label="Toggle Navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navbar-nav" [class.mobile-open]="isMobileMenuOpen">
+      <a routerLink="/" (click)="closeMobileMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Accueil / Offres</a>
+
+      @if (authService.currentUser(); as user) {
+        @if (user.role === 'ETUDIANT') {
+          <a routerLink="/etudiant/mes-candidatures" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link">📋 Mes Candidatures</a>
+          <a routerLink="/etudiant/mes-favoris" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link">❤️ Mes Favoris</a>
+        }
+
+        @if (user.role === 'ENTREPRISE') {
+          <a routerLink="/entreprise/mes-offres" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link">🏢 Mes Offres</a>
+          <a routerLink="/entreprise/creer-offre" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link btn-link-action">+ Publier une offre</a>
+        }
+
+        @if (user.role === 'ADMIN') {
+          <a routerLink="/admin/dashboard" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link">📊 Dashboard</a>
+          <a routerLink="/admin/entreprises" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link">⚙️ Admin Entreprises</a>
+          <a routerLink="/admin/offres" (click)="closeMobileMenu()" routerLinkActive="active" class="nav-link">🛡️ Supervision Offres</a>
+        }
+
+        <!-- Cloche de Notifications In-App -->
+        <div class="notif-wrapper">
+          <button (click)="toggleNotifications()" class="notif-btn" title="Vos notifications">
+            🔔
+            @if (unreadCount > 0) {
+              <span class="notif-badge">{{ unreadCount }}</span>
+            }
+          </button>
+
+          @if (showNotificationsDropdown) {
+            <div class="notif-dropdown card">
+              <div class="notif-header">
+                <div>
+                  <strong>Notifications</strong>
+                  <span class="notif-count">({{ unreadCount }} non lue{{ unreadCount > 1 ? 's' : '' }})</span>
+                </div>
+
+                @if (unreadCount > 0) {
+                  <button (click)="marquerToutCommeLu($event)" class="btn-mark-read" title="Tout marquer comme lu">
+                    ✓ Tout lire
+                  </button>
+                }
+              </div>
+
+              <div class="notif-list">
+                @for (notif of notifications; track notif.id) {
+                  <div 
+                    (click)="onNotificationClick(notif)" 
+                    class="notif-item" 
+                    [class.unread]="!notif.lue">
+                    <div class="notif-content">
+                      <p class="notif-msg">{{ notif.message }}</p>
+                      <span class="notif-time">{{ notif.dateCreation | date:'dd/MM HH:mm' }}</span>
+                    </div>
+                    @if (!notif.lue) {
+                      <span class="unread-dot" title="Non lu"></span>
+                    }
+                  </div>
+                } @empty {
+                  <div class="notif-empty">
+                    <p>Aucune notification pour le moment.</p>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        
+        <div class="user-menu">
+          <span class="user-greeting">👋 {{ user.prenom }} {{ user.nom }}</span>
+          <button (click)="onLogout()" class="btn btn-sm btn-outline">Déconnexion</button>
+        </div>
+      } @else {
+        <div class="auth-buttons">
+          <a routerLink="/auth/login" (click)="closeMobileMenu()" class="btn btn-sm btn-outline">Connexion</a>
+          <a routerLink="/auth/register" (click)="closeMobileMenu()" class="btn btn-sm btn-primary">Inscription</a>
+        </div>
+      }
+
+      <!-- Bouton Toggle Thème Sombre / Clair -->
+      <button 
+        (click)="toggleTheme()" 
+        class="theme-toggle-btn" 
+        [title]="themeService.currentTheme() === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
+        [attr.aria-label]="themeService.currentTheme() === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'">
+        @if (themeService.currentTheme() === 'dark') {
+          <span class="theme-icon">☀️</span>
+        } @else {
+          <span class="theme-icon">🌙</span>
+        }
+      </button>
+    </nav>
+  </div>
+</header>

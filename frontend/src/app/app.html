@@ -1,0 +1,12 @@
+<app-navbar></app-navbar>
+
+<div class="toast-container">
+  @for (toast of notificationService.notifications(); track toast.id) {
+    <div class="toast toast-{{ toast.type }}">
+      <span class="toast-text">{{ toast.text }}</span>
+      <button class="toast-close" (click)="notificationService.remove(toast.id)">&times;</button>
+    </div>
+  }
+</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,83 @@
+<div class="page-container">
+  <div class="card form-card">
+    <div class="card-header">
+      <h2>Publier une Nouvelle Offre de Stage</h2>
+      <p>Proposez un stage aux étudiants finissants de l'Université de Labé</p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="offreForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="titre">Titre de l'Offre de Stage *</label>
+        <input 
+          id="titre" 
+          type="text" 
+          formControlName="titre" 
+          class="form-control" 
+          placeholder="ex: Stagiaire Développeur Web Full-Stack (Angular & Spring)" 
+        />
+        @if (offreForm.get('titre')?.touched && offreForm.get('titre')?.invalid) {
+          <span class="form-error">Le titre de l'offre est obligatoire.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description détaillée des missions *</label>
+        <textarea 
+          id="description" 
+          formControlName="description" 
+          class="form-control" 
+          rows="5" 
+          placeholder="Décrivez les objectifs du stage, l'environnement de travail et les missions principales..."
+        ></textarea>
+        @if (offreForm.get('description')?.touched && offreForm.get('description')?.invalid) {
+          <span class="form-error">La description est obligatoire.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="competencesRequises">Compétences Requises (séparées par des virgules)</label>
+        <input 
+          id="competencesRequises" 
+          type="text" 
+          formControlName="competencesRequises" 
+          class="form-control" 
+          placeholder="ex: Java, Spring Boot, Angular, TypeScript, Git, MySQL" 
+        />
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="lieu">Lieu du stage</label>
+          <input 
+            id="lieu" 
+            type="text" 
+            formControlName="lieu" 
+            class="form-control" 
+            placeholder="ex: Labé / Télétravail" 
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="dateDebut">Date de début</label>
+          <input id="dateDebut" type="date" formControlName="dateDebut" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label for="dateFin">Date de fin</label>
+          <input id="dateFin" type="date" formControlName="dateFin" class="form-control" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/" class="btn btn-outline">Annuler</a>
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          @if (loading) { Publication... } @else { Publier l'offre de stage }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

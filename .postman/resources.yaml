@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 17c6af08-0e59-46cf-8160-04acadcc22fe
+
+localResources:
+  collections:
+    - ../UniStage_Postman_Collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/UniStage - API Collection: f44cd7a1-4ea1-4b2d-9c12-ba7893ff9b87

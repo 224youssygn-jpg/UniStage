@@ -1,0 +1,50 @@
+<div class="container page-container">
+  <div class="page-header">
+    <div>
+      <h2>🏢 Mes Offres de Stage</h2>
+      <p>Gérez vos offres publiées et consultez les candidatures reçues</p>
+    </div>
+    <a routerLink="/entreprise/creer-offre" class="btn btn-primary">+ Publier une offre</a>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement de vos offres...</p>
+    </div>
+  } @else {
+    <div class="offres-grid">
+      @for (offre of offres; track offre.id) {
+        <div class="card offre-item">
+          <div class="offre-item-header">
+            <h3>{{ offre.titre }}</h3>
+            <span class="badge" [class.badge-open]="offre.statut === 'OUVERTE'" [class.badge-closed]="offre.statut === 'FERMEE'">
+              {{ offre.statut }}
+            </span>
+          </div>
+
+          <p class="offre-desc">{{ offre.description }}</p>
+
+          <div class="offre-meta">
+            <span>📍 {{ offre.lieu || 'Labé' }}</span>
+            @if (offre.dateDebut) {
+              <span>📅 Début : {{ offre.dateDebut | date:'dd/MM/yyyy' }}</span>
+            }
+          </div>
+
+          <div class="offre-actions">
+            <a [routerLink]="['/entreprise/offres', offre.id, 'candidatures']" class="btn btn-sm btn-primary">
+              📥 Voir les Candidatures
+            </a>
+            <button (click)="onDelete(offre.id)" class="btn btn-sm btn-outline btn-danger-text">Supprimer</button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card">
+          <p>📌 Vous n'avez publié aucune offre de stage pour le moment.</p>
+          <a routerLink="/entreprise/creer-offre" class="btn btn-primary" style="margin-top: 1rem;">Publier ma première offre</a>
+        </div>
+      }
+    </div>
+  }
+</div>

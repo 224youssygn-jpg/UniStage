@@ -1,0 +1,128 @@
+<div class="container page-container">
+  <div class="page-header">
+    <h2>📊 Tableau de Bord - Vue d'ensemble Administrateur</h2>
+    <p>Statistiques et métriques clés de l'activité sur la plateforme UniStage</p>
+  </div>
+
+  @if (loading) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Chargement des statistiques de la plateforme...</p>
+    </div>
+  } @else if (stats) {
+    <!-- Cartes KPI Synthetiques -->
+    <div class="kpi-grid">
+      <div class="card kpi-card kpi-blue">
+        <div class="kpi-icon">🏢</div>
+        <div class="kpi-data">
+          <span class="kpi-value">{{ stats.totalEntreprises }}</span>
+          <span class="kpi-label">Entreprises Inscrites</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-teal">
+        <div class="kpi-icon">💼</div>
+        <div class="kpi-data">
+          <span class="kpi-value">{{ stats.totalOffres }}</span>
+          <span class="kpi-label">Offres Publiées</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-amber">
+        <div class="kpi-icon">📋</div>
+        <div class="kpi-data">
+          <span class="kpi-value">{{ stats.totalCandidatures }}</span>
+          <span class="kpi-label">Candidatures Déposées</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Graphiques & Répartitions -->
+    <div class="charts-grid">
+      <!-- Répartition des Candidatures -->
+      <div class="card chart-card">
+        <h3>📩 Statut des Candidatures</h3>
+        <p class="chart-subtitle">Taux d'acceptation et répartition des réponses</p>
+
+        <div class="bar-chart-container">
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>🎉 Acceptées ({{ stats.candidaturesAcceptees }})</span>
+              <span>{{ getPercent(stats.candidaturesAcceptees, stats.totalCandidatures) }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-teal" [style.width.%]="getPercent(stats.candidaturesAcceptees, stats.totalCandidatures)"></div>
+            </div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>⏳ En cours d'examen ({{ stats.candidaturesEnAttente }})</span>
+              <span>{{ getPercent(stats.candidaturesEnAttente, stats.totalCandidatures) }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-amber" [style.width.%]="getPercent(stats.candidaturesEnAttente, stats.totalCandidatures)"></div>
+            </div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>❌ Non retenues ({{ stats.candidaturesRejetees }})</span>
+              <span>{{ getPercent(stats.candidaturesRejetees, stats.totalCandidatures) }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-red" [style.width.%]="getPercent(stats.candidaturesRejetees, stats.totalCandidatures)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Répartition des Entreprises -->
+      <div class="card chart-card">
+        <h3>🏢 Statut des Entreprises</h3>
+        <p class="chart-subtitle">Validation des comptes partenaires</p>
+
+        <div class="bar-chart-container">
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>✓ Comptes Validés ({{ stats.entreprisesValidees }})</span>
+              <span>{{ getPercent(stats.entreprisesValidees, stats.totalEntreprises) }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-teal" [style.width.%]="getPercent(stats.entreprisesValidees, stats.totalEntreprises)"></div>
+            </div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>⏳ En attente de validation ({{ stats.entreprisesEnAttente }})</span>
+              <span>{{ getPercent(stats.entreprisesEnAttente, stats.totalEntreprises) }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-amber" [style.width.%]="getPercent(stats.entreprisesEnAttente, stats.totalEntreprises)"></div>
+            </div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>❌ Rejetées ({{ stats.entreprisesRejetees }})</span>
+              <span>{{ getPercent(stats.entreprisesRejetees, stats.totalEntreprises) }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-red" [style.width.%]="getPercent(stats.entreprisesRejetees, stats.totalEntreprises)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Raccourcis Administrateur -->
+    <div class="quick-actions card">
+      <h3>🚀 Actions Rapides</h3>
+      <div class="actions-group">
+        <a routerLink="/admin/entreprises" class="btn btn-primary">⚙️ Valider les Entreprises</a>
+        <a routerLink="/admin/offres" class="btn btn-outline">🛡️ Superviser les Offres</a>
+      </div>
+    </div>
+  }
+</div>

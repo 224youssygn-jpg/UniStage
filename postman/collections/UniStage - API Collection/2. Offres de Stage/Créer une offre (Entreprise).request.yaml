@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/offres"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "titre": "Développeur Fullstack Java / Angular",
+      "description": "Stage de fin d'études portant sur le développement de modules web réactifs.",
+      "competencesRequises": "Java 17, Spring Boot, Angular, MySQL",
+      "dateDebut": "2026-09-01",
+      "dateFin": "2026-12-31",
+      "lieu": "Labé",
+      "statut": "OUVERTE"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 2000

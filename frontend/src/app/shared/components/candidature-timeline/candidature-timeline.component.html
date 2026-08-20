@@ -1,0 +1,49 @@
+<div class="timeline-wrapper">
+  <div class="timeline-step step-completed">
+    <div class="step-icon">✓</div>
+    <div class="step-content">
+      <span class="step-title">Dépôt Réussi</span>
+      <span class="step-desc">Candidature soumise</span>
+    </div>
+  </div>
+
+  <div class="timeline-line" [class.line-active]="step2Done"></div>
+
+  <div class="timeline-step" [class.step-completed]="step2Done" [class.step-active]="step2Active">
+    <div class="step-icon">
+      @if (step2Done) { ✓ } @else { ⏳ }
+    </div>
+    <div class="step-content">
+      <span class="step-title">Examen en Cours</span>
+      <span class="step-desc">Étude par l'entreprise</span>
+    </div>
+  </div>
+
+  <div class="timeline-line" [class.line-active]="step3Done"></div>
+
+  <div class="timeline-step" [class.step-success]="statut === 'ACCEPTEE'" [class.step-danger]="statut === 'REJETEE'" [class.step-waiting]="statut === 'EN_ATTENTE'">
+    <div class="step-icon">
+      @switch (statut) {
+        @case ('ACCEPTEE') { 🎉 }
+        @case ('REJETEE') { ❌ }
+        @case ('EN_ATTENTE') { 🎯 }
+      }
+    </div>
+    <div class="step-content">
+      <span class="step-title">
+        @switch (statut) {
+          @case ('ACCEPTEE') { Offre Acceptée ! }
+          @case ('REJETEE') { Non Retenue }
+          @case ('EN_ATTENTE') { Décision Finale }
+        }
+      </span>
+      <span class="step-desc">
+        @switch (statut) {
+          @case ('ACCEPTEE') { Félicitations }
+          @case ('REJETEE') { Candidature déclinée }
+          @case ('EN_ATTENTE') { En attente de réponse }
+        }
+      </span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<section class="hero-section">
+  <div class="container hero-container">
+    <h1 class="hero-title">Trouvez votre Stage à l'Université de Labé</h1>
+    <p class="hero-subtitle">La plateforme officielle reliant les étudiants aux meilleures offres de stage d'entreprises partenaires</p>
+
+    <!-- Barre de Recherche et de Filtrage Avancé -->
+    <div class="search-filter-card card">
+      <div class="search-input-group">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          (ngModelChange)="applyFilters()" 
+          class="form-control search-field" 
+          placeholder="Rechercher par poste, entreprise, compétences (ex: Java, Réseaux, HTML)..."
+        />
+      </div>
+
+      <div class="filters-group">
+        <div class="filter-item">
+          <label for="secteurFilter">Secteur :</label>
+          <select id="secteurFilter" [(ngModel)]="selectedSecteur" (change)="applyFilters()" class="form-control select-control">
+            <option value="TOUS">Tous les secteurs</option>
+            @for (secteur of secteursList; track secteur) {
+              <option [value]="secteur">{{ secteur }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="lieuFilter">Lieu :</label>
+          <select id="lieuFilter" [(ngModel)]="selectedLieu" (change)="applyFilters()" class="form-control select-control">
+            <option value="TOUS">Toutes les villes</option>
+            @for (lieu of lieuxList; track lieu) {
+              <option [value]="lieu">{{ lieu }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="sortFilter">Trier par :</label>
+          <select id="sortFilter" [(ngModel)]="sortBy" (change)="applyFilters()" class="form-control select-control">
+            <option value="recent">Plus récent</option>
+            <option value="titre">Titre (A-Z)</option>
+            <option value="entreprise">Entreprise (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Chips -->
+      @if (searchTerm.trim() || selectedSecteur !== 'TOUS' || selectedLieu !== 'TOUS') {
+        <div class="chips-container">
+          <span class="chips-label">Filtres actifs :</span>
+          @if (searchTerm.trim()) {
+            <span class="chip-item">
+              🔍 "{{ searchTerm }}"
+              <button (click)="clearFilter('search')" class="chip-remove">&times;</button>
+            </span>
+          }
+          @if (selectedSecteur !== 'TOUS') {
+            <span class="chip-item">
+              🏷️ {{ selectedSecteur }}
+              <button (click)="clearFilter('secteur')" class="chip-remove">&times;</button>
+            </span>
+          }
+          @if (selectedLieu !== 'TOUS') {
+            <span class="chip-item">
+              📍 {{ selectedLieu }}
+              <button (click)="clearFilter('lieu')" class="chip-remove">&times;</button>
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="offers-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Offres de stage disponibles ({{ filteredOffres.length }})</h2>
+    </div>
+
+    @if (loading) {
+      <div class="state-container">
+        <div class="spinner"></div>
+        <p>Chargement des offres de stage...</p>
+      </div>
+    } @else {
+      <div class="offers-grid">
+        @for (offre of paginatedOffres; track offre.id) {
+          <app-offer-card 
+            [offre]="offre" 
+            [isFavori]="isOfferFavori(offre.id)" 
+            (delete)="onDeleteOffre($event)"
+            (favoriChanged)="onFavoriChanged($event)">
+          </app-offer-card>
+        } @empty {
+          <div class="empty-state card">
+            <p>📌 Aucune offre ne correspond à vos critères de recherche.</p>
+          </div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      <app-pagination 
+        [currentPage]="currentPage" 
+        [totalItems]="filteredOffres.length" 
+        [pageSize]="pageSize" 
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+    }
+  </div>
+</section>

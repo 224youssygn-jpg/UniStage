@@ -1,0 +1,99 @@
+.timeline-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  z-index: 1;
+}
+
+.step-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.step-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.timeline-line {
+  flex: 1;
+  height: 3px;
+  background-color: var(--border-color);
+  margin: 0 0.875rem;
+  transition: background-color 0.3s ease;
+}
+
+.line-active {
+  background-color: var(--success-color);
+}
+
+/* Steps States */
+.step-completed .step-icon {
+  background-color: var(--success-color);
+  color: #ffffff;
+}
+
+.step-active .step-icon {
+  background-color: var(--warning-color);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px var(--warning-bg);
+}
+
+.step-success .step-icon {
+  background-color: var(--success-color);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--success-bg);
+}
+
+.step-danger .step-icon {
+  background-color: var(--danger-color);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--danger-bg);
+}
+
+.step-waiting .step-icon {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .timeline-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .timeline-line {
+    width: 3px;
+    height: 20px;
+    margin: 0 0 0 16px;
+  }
+}

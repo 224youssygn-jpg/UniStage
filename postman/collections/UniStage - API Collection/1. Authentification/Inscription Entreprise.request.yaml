@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register/entreprise"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nom": "Camara",
+      "prenom": "Aissatou",
+      "email": "contact@guineetelecom.gn",
+      "motDePasse": "password123",
+      "raisonSociale": "Guinée Telecom SA",
+      "secteurActivite": "Telecommunications",
+      "adresse": "Labé Centre",
+      "siteWeb": "https://guineetelecom.gn"
+    }
+order: 2000

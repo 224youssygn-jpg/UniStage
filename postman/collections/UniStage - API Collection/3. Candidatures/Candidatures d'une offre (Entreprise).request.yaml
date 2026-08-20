@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/offres/1/candidatures"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 3000

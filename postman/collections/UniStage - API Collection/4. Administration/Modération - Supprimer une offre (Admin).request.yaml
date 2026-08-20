@@ -1,0 +1,9 @@
+$kind: http-request
+name: Modération / Supprimer une offre (Admin)
+url: "{{baseUrl}}/admin/offres/1"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 4000

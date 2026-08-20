@@ -1,0 +1,17 @@
+$kind: http-request
+name: Valider / Rejeter une entreprise (Admin)
+url: "{{baseUrl}}/admin/entreprises/1/valider"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "statutValidation": "VALIDE"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 2000

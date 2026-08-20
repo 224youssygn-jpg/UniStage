@@ -1,0 +1,292 @@
+{
+	"info": {
+		"_postman_id": "unistage-api-collection-v1",
+		"name": "UniStage - API Collection",
+		"description": "Collection complète des appels API REST pour la plateforme UniStage (Université de Labé)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081/api",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Authentification",
+			"item": [
+				{
+					"name": "Inscription Étudiant",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Diallo\",\n  \"prenom\": \"Mamadou\",\n  \"email\": \"mamadou.diallo@ugl.edu.gn\",\n  \"motDePasse\": \"password123\",\n  \"matricule\": \"151019453329\",\n  \"ine\": \"SYYO1203568726\",\n  \"filiere\": \"Informatique\",\n  \"niveau\": \"Licence 3\",\n  \"telephone\": \"+224 620 11 22 33\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register/etudiant",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register", "etudiant"]
+						}
+					}
+				},
+				{
+					"name": "Inscription Entreprise",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Camara\",\n  \"prenom\": \"Aissatou\",\n  \"email\": \"contact@guineetelecom.gn\",\n  \"motDePasse\": \"password123\",\n  \"raisonSociale\": \"Guinée Telecom SA\",\n  \"secteurActivite\": \"Telecommunications\",\n  \"adresse\": \"Labé Centre\",\n  \"siteWeb\": \"https://guineetelecom.gn\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register/entreprise",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register", "entreprise"]
+						}
+					}
+				},
+				{
+					"name": "Connexion (Login)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"mamadou.diallo@ugl.edu.gn\",\n  \"motDePasse\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Offres de Stage",
+			"item": [
+				{
+					"name": "Liste des offres ouvertes (Public)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/offres",
+							"host": ["{{baseUrl}}"],
+							"path": ["offres"]
+						}
+					}
+				},
+				{
+					"name": "Créer une offre (Entreprise)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titre\": \"Développeur Fullstack Java / Angular\",\n  \"description\": \"Stage de fin d'études portant sur le développement de modules web réactifs.\",\n  \"competencesRequises\": \"Java 17, Spring Boot, Angular, MySQL\",\n  \"dateDebut\": \"2026-09-01\",\n  \"dateFin\": \"2026-12-31\",\n  \"lieu\": \"Labé\",\n  \"statut\": \"OUVERTE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/offres",
+							"host": ["{{baseUrl}}"],
+							"path": ["offres"]
+						}
+					}
+				},
+				{
+					"name": "Mes offres (Entreprise)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/offres/mes-offres",
+							"host": ["{{baseUrl}}"],
+							"path": ["offres", "mes-offres"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Candidatures",
+			"item": [
+				{
+					"name": "Postuler à une offre (Étudiant)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"offreStageId\": 1,\n  \"lettreMotivation\": \"Madame, Monsieur, passionné par le développement web, je souhaite vivement rejoindre votre équipe.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidatures",
+							"host": ["{{baseUrl}}"],
+							"path": ["candidatures"]
+						}
+					}
+				},
+				{
+					"name": "Mes candidatures (Étudiant)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/candidatures/mes-candidatures",
+							"host": ["{{baseUrl}}"],
+							"path": ["candidatures", "mes-candidatures"]
+						}
+					}
+				},
+				{
+					"name": "Candidatures d'une offre (Entreprise)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/offres/1/candidatures",
+							"host": ["{{baseUrl}}"],
+							"path": ["offres", "1", "candidatures"]
+						}
+					}
+				},
+				{
+					"name": "Mettre à jour statut candidature (Entreprise)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "PATCH",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"statut\": \"ACCEPTEE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/candidatures/1/statut",
+							"host": ["{{baseUrl}}"],
+							"path": ["candidatures", "1", "statut"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Administration",
+			"item": [
+				{
+					"name": "Liste des entreprises (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/entreprises",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "entreprises"]
+						}
+					}
+				},
+				{
+					"name": "Valider / Rejeter une entreprise (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "PATCH",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"statutValidation\": \"VALIDE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/entreprises/1/valider",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "entreprises", "1", "valider"]
+						}
+					}
+				},
+				{
+					"name": "Supervision de toutes les offres (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/offres",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "offres"]
+						}
+					}
+				},
+				{
+					"name": "Modération / Supprimer une offre (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/offres/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "offres", "1"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register/etudiant"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nom": "Diallo",
+      "prenom": "Mamadou",
+      "email": "mamadou.diallo@ugl.edu.gn",
+      "motDePasse": "password123",
+      "matricule": "151019453329",
+      "ine": "SYYO1203568726",
+      "filiere": "Informatique",
+      "niveau": "Licence 3",
+      "telephone": "+224 620 11 22 33"
+    }
+order: 1000
